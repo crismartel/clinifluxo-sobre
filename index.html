@@ -1,75 +1,784 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site em Construção</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1f4068, #162447);
-            color: #ffffff;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 40px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: #e43f5a;
-        }
-        p {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid rgba(255, 255, 255, 0.1);
-            border-top: 5px solid #e43f5a;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px auto;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .contact {
-            font-size: 0.9rem;
-            color: #94a3b8;
-        }
-        .contact a {
-            color: #e43f5a;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CliniFluxo — Controle de Atendimentos Clínicos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6faf9;
+      --surface: #ffffff;
+      --surface-soft: #eef6f4;
+      --text: #142422;
+      --muted: #546865;
+      --primary: #1e7a6e;
+      --primary-dark: #155c52;
+      --accent: #2b7bba;
+      --border: #d7e6e3;
+      --shadow: 0 10px 30px rgba(20, 36, 34, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 250, 249, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand span small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfe0d9;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-top strong {
+      font-size: 0.95rem;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e6f4f1;
+      color: var(--primary-dark);
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mini-kpi {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mini-kpi span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-kpi strong {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 108px;
+      padding: 12px 12px 0;
+      background: #fafcfc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--primary) 0%, #4da196 100%);
+      transition: opacity 0.2s ease;
+    }
+
+    .bar:nth-child(even) {
+      background: linear-gradient(180deg, var(--accent) 0%, #6ba6d6 100%);
+    }
+
+    .preview-caption {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 36px;
+    }
+
+    .section-header span {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 1.2;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(20, 36, 34, 0.03);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* How it works (Interactive Tabs) */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .tab-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .tab-panel p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.93rem;
+    }
+
+    .step-list li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: var(--surface-soft);
+      border: 1px solid #cce3de;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Security & Export */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* CTA Footer */
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 40px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      opacity: 0.9;
+      max-width: 52ch;
+    }
+
+    .cta-box .btn-secondary {
+      color: var(--primary-dark);
+      border-color: transparent;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .tab-panel.active,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="spinner"></div>
-        <h1>Estamos em Construção</h1>
-        <p>Nosso site está em desenvolvimento.</p>
-        </div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#E6F4F1"/>
+          <path d="M20 9.5C14.7533 9.5 10.5 13.433 10.5 18.2857C10.5 20.8962 11.7164 23.2393 13.6486 24.8435C13.9522 25.0956 14.125 25.4682 14.125 25.8634V29.25C14.125 29.8713 14.8195 30.2442 15.3383 29.9038L19.177 27.3849C19.4882 27.1806 19.8635 27.0928 20.2367 27.136C25.5681 27.7524 29.5 23.6213 29.5 18.2857C29.5 13.433 25.2467 9.5 20 9.5Z" stroke="#1E7A6E" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16.5 18.25C16.5 16.317 18.067 14.75 20 14.75C21.933 14.75 23.5 16.317 23.5 18.25C23.5 19.6446 22.6845 20.8485 21.5 21.4126V22.5" stroke="#1E7A6E" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="21.5" cy="24.5" r="1.15" fill="#1E7A6E"/>
+        </svg>
+        <span>CliniFluxo <small>Controle de Atendimentos Clínicos</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#dados-backup">Dados e Backup</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+      <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir sistema</a>
     </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <div class="badge">☁️ Hospedado no Google Cloud • Dados isolados por profissional</div>
+        <h1>Organize consultas, valores e pacientes sem <em>planilhas soltas</em></h1>
+        <p>
+          O <strong>CliniFluxo</strong> centraliza o registro diário de atendimentos clínicos, calcula totais mensais e anuais automaticamente, mantém o histórico individual de cada paciente e gera backups em JSON, CSV e Excel.
+        </p>
+        <div class="hero-actions">
+          <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acessar CliniFluxo</a>
+          <a href="#como-funciona" class="btn btn-secondary">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="preview-card" aria-label="Resumo ilustrativo do painel CliniFluxo">
+        <div class="preview-top">
+          <strong>Visão Consolidada</strong>
+          <span class="status-pill">Ano de Referência</span>
+        </div>
+        <div class="mini-kpis">
+          <div class="mini-kpi">
+            <span>Faturamento mensal</span>
+            <strong>R$ 8.400,00</strong>
+          </div>
+          <div class="mini-kpi">
+            <span>Consultas no mês</span>
+            <strong>42 sessões</strong>
+          </div>
+        </div>
+        <div class="mini-bars" title="Evolução ilustrativa de atendimentos por mês">
+          <div class="bar" style="height: 45%;"></div>
+          <div class="bar" style="height: 60%;"></div>
+          <div class="bar" style="height: 52%;"></div>
+          <div class="bar" style="height: 75%;"></div>
+          <div class="bar" style="height: 68%;"></div>
+          <div class="bar" style="height: 92%;"></div>
+          <div class="bar" style="height: 80%;"></div>
+          <div class="bar" style="height: 88%;"></div>
+        </div>
+        <p class="preview-caption">Gráficos mensais de valor e quantidade de consultas gerados automaticamente a partir dos lançamentos.</p>
+      </div>
+    </div>
+
+    <section id="funcionalidades">
+      <div class="container">
+        <div class="section-header">
+          <span>Funcionalidades principais</span>
+          <h2>Tudo o que o profissional precisa no dia a dia</h2>
+          <p>Cada área do sistema foi pensada para reduzir digitação repetitiva e facilitar a conferência financeira e de notas fiscais.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">➕</div>
+            <h3>Registro rápido com autopreenchimento</h3>
+            <p>Cadastre data, horário, valor, convênio, CPF, telefone, e-mail, endereço e número de nota fiscal. Ao selecionar ou digitar um paciente já cadastrado, os dados anteriores são preenchidos automaticamente.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🕒</div>
+            <h3>Últimos lançamentos e edição segura</h3>
+            <p>Veja os atendimentos mais recentes logo ao entrar. Edite informações de uma consulta, sincronize dados cadastrais do paciente em outros atendimentos ou exclua registros com confirmação dupla.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">📅</div>
+            <h3>Visão mensal e gráficos por ano</h3>
+            <p>Escolha o ano de referência para acompanhar o faturamento total, o número de consultas, gráficos comparativos mês a mês e o detalhamento agrupado por mês.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">👤</div>
+            <h3>Histórico completo por paciente</h3>
+            <p>Filtre por nome, visualize um paciente por vez ou expanda todos os pacientes do ano. Veja o total acumulado, resumo mês a mês e todas as consultas realizadas.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">🔐</div>
+            <h3>Acesso restrito e conta individual</h3>
+            <p>Controle de acesso por e-mail autorizado, cadastro de conta, alteração de senha e recuperação por código de 6 dígitos enviado por e-mail.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">💾</div>
+            <h3>Exportação e restauração de dados</h3>
+            <p>Baixe relatórios em CSV ou Excel (.xlsx) e faça backup completo em JSON (.json), com opção de restaurar mesclando sem duplicar ou substituindo registros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <span>Guia prático</span>
+          <h2>Como o sistema funciona na prática</h2>
+          <p>Clique nas abas abaixo para entender o fluxo de cada visão dentro do CliniFluxo.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="tab-1" role="tab">1. Lançamentos</button>
+          <button class="tab-btn" data-tab="tab-2" role="tab">2. Visão Mensal</button>
+          <button class="tab-btn" data-tab="tab-3" role="tab">3. Por Paciente</button>
+        </div>
+
+        <div id="tab-1" class="tab-panel active" role="tabpanel">
+          <div>
+            <h3>Registrar, revisar e corrigir consultas</h3>
+            <p>Ao abrir o aplicativo, você cai direto em <strong>Últimos Lançamentos</strong>, ideal para conferir os registros mais recentes e lançar novas sessões em poucos cliques.</p>
+            <ul class="step-list">
+              <li>Clique em <strong>Registrar Atendimento</strong> para abrir o formulário.</li>
+              <li>Escolha um paciente existente para reaproveitar convênio, CPF, contato e endereço.</li>
+              <li>Use <strong>Editar ou excluir atendimento</strong> quando precisar ajustar valores ou notas fiscais.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <strong>Dica de organização</strong>
+            <p>Ao editar os dados cadastrais de um paciente, você pode marcar a opção de aplicar Convênio, CPF, Telefone, E-mail e Endereço também aos demais atendimentos daquela pessoa.</p>
+          </div>
+        </div>
+
+        <div id="tab-2" class="tab-panel" role="tabpanel">
+          <div>
+            <h3>Acompanhar receitas e volume mês a mês</h3>
+            <p>A aba <strong>Visão Mensal</strong> consolida os atendimentos do ano escolhido e mostra indicadores visuais para facilitar o fechamento mensal.</p>
+            <ul class="step-list">
+              <li>Veja métricas de total faturado e quantidade de atendimentos no ano.</li>
+              <li>Compare o desempenho mensal nos gráficos de valor e de atendimentos.</li>
+              <li>Abra o bloco de cada mês para consultar a tabela detalhada e exportar planilhas.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <strong>Fechamento simplificado</strong>
+            <p>A exportação em Excel (.xlsx) na visão mensal pode incluir tanto a aba de <em>Atendimentos</em> quanto o <em>Resumo Mensal</em> consolidado.</p>
+          </div>
+        </div>
+
+        <div id="tab-3" class="tab-panel" role="tabpanel">
+          <div>
+            <h3>Consultar o histórico individual de cada paciente</h3>
+            <p>Na visão <strong>Por Paciente</strong>, você reúne todas as consultas de um paciente no ano selecionado para conferir pagamentos, convênios e notas fiscais.</p>
+            <ul class="step-list">
+              <li>Busque rapidamente digitando parte do nome do paciente.</li>
+              <li>Alterne entre visualizar um paciente por vez ou listar todos os pacientes do ano.</li>
+              <li>Exporte o histórico individual em CSV ou Excel (.xlsx) com resumo por mês.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <strong>Conferência por paciente</strong>
+            <p>Ideal para responder solicitações de comprovantes, conferir repasses de convênios ou somar atendimentos anuais de um paciente específico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dados-backup">
+      <div class="container">
+        <div class="section-header">
+          <span>Segurança e portabilidade</span>
+          <h2>Seus dados ficam separados e portáteis</h2>
+          <p>Cada profissional possui seu próprio arquivo de dados, evitando mistura de registros entre contas.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="icon-box">🗂️</div>
+            <h3>Arquivo individual por usuário</h3>
+            <p>Após o login com e-mail autorizado, o sistema associa os atendimentos ao arquivo JSON individual daquela conta, persistido em nuvem (Google Cloud Storage) ou localmente no ambiente configurado.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon-box">♻️</div>
+            <h3>Backup JSON, CSV e Excel</h3>
+            <p>O menu <strong>Backup Geral</strong> permite baixar o backup completo em <strong>.json</strong>, exportar planilhas em <strong>.csv</strong> ou <strong>.xlsx</strong> (com abas de atendimentos, ano/mês e pacientes) e restaurar arquivos JSON quando necessário.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <div class="container">
+        <div class="section-header">
+          <span>Perguntas frequentes</span>
+          <h2>Dúvidas comuns</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Posso cadastrar um paciente novo sem preencher todos os campos?</summary>
+            <p>Sim. Apenas o nome do paciente é obrigatório para salvar o atendimento; campos como convênio, CPF, telefone, e-mail, endereço e número da nota fiscal podem ser preenchidos ou completados depois na edição.</p>
+          </details>
+
+          <details>
+            <summary>Como funciona a restauração de um backup JSON?</summary>
+            <p>Na opção de restaurar backup JSON, você envia um arquivo <strong>.json</strong> exportado anteriormente e escolhe entre <strong>mesclar</strong> com os registros atuais (evitando duplicidades) ou <strong>substituir</strong> os registros atuais.</p>
+          </details>
+
+          <details>
+            <summary>Esqueci minha senha de acesso. Como recuperar?</summary>
+            <p>Na tela inicial, acesse a aba <strong>Recuperar senha</strong>, informe seu e-mail cadastrado para receber um código de 6 dígitos (válido por 10 minutos) e, no passo seguinte, digite o código junto com a nova senha.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Pronto para organizar seus atendimentos?</h2>
+            <p>Acesse o CliniFluxo pelo endereço oficial e mantenha consultas, valores e históricos de pacientes sempre à mão.</p>
+          </div>
+          <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ir para clinifluxo.cloud.run</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; width:100%;">
+      <span>CliniFluxo — Controle de Atendimentos Clínicos</span>
+      <span>Desenvolvido por Cris Martellotta</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab');
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
