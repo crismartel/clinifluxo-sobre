@@ -59,6 +59,7 @@
       background: rgba(246, 250, 249, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      padding-top: 8px;
     }
 
     .nav {
@@ -77,6 +78,7 @@
       color: var(--text);
       font-weight: 700;
       font-size: 1.15rem;
+      margin-top: 6px;
     }
 
     .brand span small {
@@ -118,6 +120,10 @@
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav .btn-primary {
+      margin-top: 6px;
     }
 
     .btn-primary {
@@ -190,6 +196,7 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -507,11 +514,12 @@
       margin-top: 48px;
       color: var(--muted);
       font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      text-align: center;
+    }
+
+    footer,
+    footer * {
+      text-align: center;
     }
 
     @media (max-width: 900px) {
@@ -769,9 +777,9 @@
   </main>
 
   <footer>
-    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; width:100%;">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:100%;">
       <span>CliniFluxo — Controle de Atendimentos Clínicos</span>
-      <span>Desenvolvido por Cris Martellotta</span>
+      <span>© 2026 • Desenvolvido por Cris Martellotta</span>
     </div>
   </footer>
 
