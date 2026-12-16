@@ -17,6 +17,8 @@
       --primary: #1e7a6e;
       --primary-dark: #155c52;
       --accent: #2b7bba;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
       --border: #d7e6e3;
       --shadow: 0 10px 30px rgba(20, 36, 34, 0.06);
       --radius: 16px;
@@ -145,6 +147,18 @@
     .btn-secondary:hover {
       border-color: var(--primary);
       color: var(--primary);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0b2615;
+      border-color: transparent;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
     /* Hero */
@@ -504,6 +518,12 @@
       max-width: 52ch;
     }
 
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .cta-box .btn-secondary {
       color: var(--primary-dark);
       border-color: transparent;
@@ -770,14 +790,18 @@
             <h2>Pronto(a) para começar a organizar e gerir seus atendimentos?</h2>
             <p>Acesse o CliniFluxo pelo endereço do sistema e mantenha consultas, valores e históricos de pacientes sempre à mão. Faça um teste gratuito de 15 dias e garanta o seu acesso autorizado enviando um e-mail para contato.developersuporte@gmail.com. Após esse período, consulte nosso orçamento para o plano pago (garantimos preço acessível seja para você que está iniciando na atividade ou profissional experiente).</p>
           </div>
-          <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ir para clinifluxo.cloud.run</a>
+          <div class="cta-actions">
+            <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ir para clinifluxo.cloud.run</a>
+            <a href="https://wa.me/5511982939183?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20CliniFluxo." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp (11) 98293-9183</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:100%;">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; width:100%;">
+      <a href="https://wa.me/5511982939183?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20CliniFluxo." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Falar no WhatsApp • (11) 98293-9183</a>
       <span>CliniFluxo — Controle de Atendimentos Clínicos</span>
       <span>© 2026 • Desenvolvido por Cris Martellotta</span>
     </div>
