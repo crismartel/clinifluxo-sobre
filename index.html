@@ -124,6 +124,11 @@
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+    }
+
     .nav .btn-primary {
       margin-top: 6px;
     }
@@ -450,6 +455,147 @@
       font-size: 0.9rem;
     }
 
+    /* Módulo Declaração IR */
+    .ir-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ir-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .ir-form-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+      text-align: left;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ir-quick-add {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ir-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .ir-doc-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ir-doc-header h4 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+    }
+
+    .ir-doc-header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .ir-doc-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 14px 0;
+      text-transform: uppercase;
+    }
+
+    .ir-total-banner {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    .ir-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 12px 0 16px;
+    }
+
+    .ir-table th,
+    .ir-table td {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+    }
+
+    .ir-table th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .ir-table td.num,
+    .ir-table th.num {
+      text-align: right;
+    }
+
+    .ir-table td.center,
+    .ir-table th.center {
+      text-align: center;
+    }
+
+    .ir-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
     /* Security & Export */
     .grid-2 {
       display: grid;
@@ -546,6 +692,7 @@
     @media (max-width: 900px) {
       .hero,
       .tab-panel.active,
+      .ir-grid,
       .grid-3,
       .grid-2 {
         grid-template-columns: 1fr;
@@ -553,6 +700,32 @@
 
       .nav-links {
         display: none;
+      }
+    }
+
+    @media print {
+      header,
+      .hero,
+      #funcionalidades,
+      #como-funciona,
+      #dados-backup,
+      #duvidas,
+      section:has(.cta-box),
+      footer,
+      .ir-form-card,
+      .ir-actions,
+      #declaracao-ir .section-header {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .ir-preview-card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
       }
     }
   </style>
@@ -572,6 +745,7 @@
       <ul class="nav-links">
         <li><a href="#funcionalidades">Funcionalidades</a></li>
         <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#declaracao-ir">Declaração IR</a></li>
         <li><a href="#dados-backup">Dados e Backup</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
       </ul>
@@ -584,7 +758,7 @@
         <div class="badge">☁️ Hospedado no Google Cloud • Dados armazenados por profissional</div>
         <h1>Organize consultas, valores e pacientes sem <em>planilhas soltas</em></h1>
         <p>
-          O <strong>CliniFluxo</strong> centraliza o registro diário de atendimentos clínicos, calcula totais mensais e anuais automaticamente, mantém o histórico individual de cada paciente e gera backups. A aplicação é voltada a profissionais da saúde e da área clínica (como médicos, psiquiatras, psicólogos e demais especialistas), com a segurança do armazenamento em nuvem. Acesso fácil no seu celular ou notebook/PC, a qualquer hora.
+          O <strong>CliniFluxo</strong> centraliza o registro diário de atendimentos clínicos, calcula totais mensais e anuais automaticamente, mantém o histórico individual de cada paciente, gera declarações anuais para Imposto de Renda e gera backups. A aplicação é voltada a profissionais da saúde e da área clínica (como médicos, psiquiatras, psicólogos e demais especialistas), com a segurança do armazenamento em nuvem. Acesso fácil no seu celular ou notebook/PC, a qualquer hora.
         </p>
         <div class="hero-actions">
           <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Logar no CliniFluxo</a>
@@ -655,6 +829,12 @@
           </article>
 
           <article class="card">
+            <div class="icon-box">🧾</div>
+            <h3>Declaração automática para Imposto de Renda</h3>
+            <p>Consolide automaticamente os valores pagos por paciente no ano-calendário, com resumo mensal, valor por extenso, responsável financeiro opcional e exportação para PDF ou texto.</p>
+          </article>
+
+          <article class="card">
             <div class="icon-box">🔐</div>
             <h3>Acesso restrito e conta individual</h3>
             <p>Controle de acesso por e-mail autorizado, cadastro de conta, alteração e recuperação de senha. Obs.: evite acessos simultâneos para a mesma conta a fim de que não ocorra a sobrescrita de dados registrados.</p>
@@ -681,6 +861,7 @@
           <button class="tab-btn active" data-tab="tab-1" role="tab">1. Lançamentos</button>
           <button class="tab-btn" data-tab="tab-2" role="tab">2. Visão Mensal</button>
           <button class="tab-btn" data-tab="tab-3" role="tab">3. Por Paciente</button>
+          <button class="tab-btn" data-tab="tab-4" role="tab">4. Declaração IR</button>
         </div>
 
         <div id="tab-1" class="tab-panel active" role="tabpanel">
@@ -728,6 +909,137 @@
           <div class="highlight-box">
             <strong>Conferência por paciente</strong>
             <p>Ideal para responder solicitações de comprovantes, conferir repasses de convênios ou somar atendimentos anuais de um paciente específico.</p>
+          </div>
+        </div>
+
+        <div id="tab-4" class="tab-panel" role="tabpanel">
+          <div>
+            <h3>Emitir declarações anuais para Imposto de Renda</h3>
+            <p>O módulo de <strong>Declaração IR</strong> soma automaticamente os atendimentos do paciente no ano-calendário e monta um comprovante pronto para envio ou impressão.</p>
+            <ul class="step-list">
+              <li>Salve uma vez os dados do profissional (nome, CPF/CNPJ, registro e cidade/UF).</li>
+              <li>Informe o CPF do paciente e, se necessário, o nome e CPF do responsável financeiro.</li>
+              <li>Exiba o valor total por extenso, o resumo mensal e salve em PDF ou texto.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <strong>Responsável financeiro</strong>
+            <p>Quando o pagamento é feito por pai, mãe ou responsável legal, basta preencher os campos do responsável para que o texto da declaração já saia adequado para o IRPF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="declaracao-ir">
+      <div class="container">
+        <div class="section-header">
+          <span>Módulo fiscal</span>
+          <h2>Declaração automática para fins de Imposto de Renda</h2>
+          <p>Simule e gere a declaração anual por paciente diretamente abaixo usando os lançamentos de exemplo ou adicionando novas consultas.</p>
+        </div>
+
+        <div class="ir-grid">
+          <div class="ir-form-card">
+            <h3>Configurar declaração</h3>
+
+            <div class="field-group">
+              <label for="ir-prof-nome">Nome do profissional / emissor</label>
+              <input type="text" id="ir-prof-nome" value="Dra. Helena Ribeiro" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="ir-prof-doc">CPF ou CNPJ</label>
+                <input type="text" id="ir-prof-doc" value="123.456.789-00" />
+              </div>
+              <div class="field-group">
+                <label for="ir-prof-reg">Registro profissional</label>
+                <input type="text" id="ir-prof-reg" value="CRP 06/123456" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="ir-prof-cidade">Cidade / UF</label>
+              <input type="text" id="ir-prof-cidade" value="São Paulo - SP" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="ir-ano">Ano-calendário</label>
+                <select id="ir-ano">
+                  <option value="2025" selected>2025</option>
+                  <option value="2026">2026</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="ir-paciente">Paciente</label>
+                <select id="ir-paciente"></select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="ir-cpf-pac">CPF do paciente</label>
+              <input type="text" id="ir-cpf-pac" value="222.333.444-55" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="ir-resp-nome">Responsável financeiro (opcional)</label>
+                <input type="text" id="ir-resp-nome" placeholder="Ex.: Carlos Eduardo" />
+              </div>
+              <div class="field-group">
+                <label for="ir-resp-cpf">CPF do responsável (opcional)</label>
+                <input type="text" id="ir-resp-cpf" placeholder="000.000.000-00" />
+              </div>
+            </div>
+
+            <div class="ir-quick-add">
+              <h3>Adicionar consulta de teste</h3>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="add-data">Data</label>
+                  <input type="date" id="add-data" value="2025-05-15" />
+                </div>
+                <div class="field-group">
+                  <label for="add-valor">Valor (R$)</label>
+                  <input type="number" id="add-valor" step="10" min="0" value="250.00" />
+                </div>
+              </div>
+              <button type="button" id="btn-add-consulta" class="btn btn-secondary btn-sm" style="width:100%;">
+                + Incluir consulta para o paciente e ano selecionados
+              </button>
+            </div>
+          </div>
+
+          <div class="ir-preview-card" id="ir-documento-preview">
+            <div class="ir-doc-header">
+              <h4 id="out-prof-nome">DRA. HELENA RIBEIRO</h4>
+              <p id="out-prof-info">CRP 06/123456 • CPF/CNPJ: 123.456.789-00</p>
+            </div>
+
+            <div class="ir-doc-title" id="out-titulo">DECLARAÇÃO DE PAGAMENTOS — ANO-CALENDÁRIO 2025</div>
+
+            <p id="out-texto" style="font-size:0.93rem; color:var(--text); margin-bottom:12px;"></p>
+
+            <div class="ir-total-banner" id="out-total-box"></div>
+
+            <table class="ir-table">
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th class="center">Atendimentos</th>
+                  <th class="num">Valor Pago</th>
+                </tr>
+              </thead>
+              <tbody id="out-tabela-meses"></tbody>
+            </table>
+
+            <p id="out-assinatura" style="font-size:0.88rem; color:var(--muted); margin-top:16px;"></p>
+
+            <div class="ir-actions">
+              <button type="button" id="btn-imprimir-ir" class="btn btn-primary btn-sm">🖨️ Imprimir / Salvar PDF</button>
+              <button type="button" id="btn-baixar-txt-ir" class="btn btn-secondary btn-sm">📝 Baixar (.txt)</button>
+            </div>
           </div>
         </div>
       </div>
@@ -829,6 +1141,237 @@
         document.getElementById(targetId).classList.add('active');
       });
     });
+
+    // Módulo de Declaração Automática para Imposto de Renda
+    const MESES_NOMES = {
+      1: 'Janeiro', 2: 'Fevereiro', 3: 'Março', 4: 'Abril',
+      5: 'Maio', 6: 'Junho', 7: 'Julho', 8: 'Agosto',
+      9: 'Setembro', 10: 'Outubro', 11: 'Novembro', 12: 'Dezembro'
+    };
+
+    const pacientesBase = {
+      'Maria Clara Souza': { cpf: '222.333.444-55' },
+      'Lucas Henrique Almeida': { cpf: '333.444.555-66' }
+    };
+
+    let consultasExemplo = [
+      { paciente: 'Maria Clara Souza', data: '2025-02-10', valor: 220.0 },
+      { paciente: 'Maria Clara Souza', data: '2025-02-24', valor: 220.0 },
+      { paciente: 'Maria Clara Souza', data: '2025-03-12', valor: 220.0 },
+      { paciente: 'Lucas Henrique Almeida', data: '2025-04-08', valor: 280.0 },
+      { paciente: 'Lucas Henrique Almeida', data: '2025-04-22', valor: 280.0 }
+    ];
+
+    const selPaciente = document.getElementById('ir-paciente');
+    const inputCpfPac = document.getElementById('ir-cpf-pac');
+    const selAno = document.getElementById('ir-ano');
+
+    function formatarBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function inteiroPorExtenso(n) {
+      if (n === 0) return 'zero';
+      const unid = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+      const esp = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+      const dez = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+      const cent = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+
+      function ate999(num) {
+        if (num === 0) return '';
+        if (num === 100) return 'cem';
+        const partes = [];
+        const c = Math.floor(num / 100);
+        const r = num % 100;
+        if (c) partes.push(cent[c]);
+        if (r >= 10 && r <= 19) {
+          partes.push(esp[r - 10]);
+        } else {
+          const d = Math.floor(r / 10);
+          const u = r % 10;
+          if (d) partes.push(dez[d]);
+          if (u) partes.push(unid[u]);
+        }
+        return partes.join(' e ');
+      }
+
+      const partes = [];
+      const milhoes = Math.floor(n / 1000000);
+      const restoMilhao = n % 1000000;
+      const milhares = Math.floor(restoMilhao / 1000);
+      const resto = restoMilhao % 1000;
+
+      if (milhoes) partes.push(`${ate999(milhoes)} ${milhoes === 1 ? 'milhão' : 'milhões'}`);
+      if (milhares) partes.push(milhares === 1 ? 'mil' : `${ate999(milhares)} mil`);
+      if (resto) {
+        if (partes.length && (resto < 100 || resto % 100 === 0)) {
+          partes.push(`e ${ate999(resto)}`);
+        } else {
+          partes.push(ate999(resto));
+        }
+      }
+      return partes.join(' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function valorPorExtenso(valor) {
+      const arred = Math.round(Number(valor || 0) * 100) / 100;
+      const reais = Math.floor(arred);
+      const centavos = Math.round((arred - reais) * 100);
+      const partes = [];
+      if (reais > 0) partes.push(`${inteiroPorExtenso(reais)} ${reais === 1 ? 'real' : 'reais'}`);
+      if (centavos > 0) partes.push(`${inteiroPorExtenso(centavos)} ${centavos === 1 ? 'centavo' : 'centavos'}`);
+      return partes.length ? partes.join(' e ') : 'zero reais';
+    }
+
+    function popularPacientes(manterAtual = true) {
+      const atual = manterAtual ? selPaciente.value : '';
+      const nomes = new Set([
+        ...Object.keys(pacientesBase),
+        ...consultasExemplo.map((c) => c.paciente).filter(Boolean)
+      ]);
+      selPaciente.innerHTML = '';
+      Array.from(nomes).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach((nome) => {
+        const opt = document.createElement('option');
+        opt.value = nome;
+        opt.textContent = nome;
+        selPaciente.appendChild(opt);
+      });
+      if (atual && Array.from(selPaciente.options).some((o) => o.value === atual)) {
+        selPaciente.value = atual;
+      }
+      if (pacientesBase[selPaciente.value] && !inputCpfPac.value.trim()) {
+        inputCpfPac.value = pacientesBase[selPaciente.value].cpf;
+      }
+    }
+
+    let ultimoTextoGerado = '';
+
+    function atualizarDeclaracaoIR() {
+      const profNome = document.getElementById('ir-prof-nome').value.trim() || '[Nome do Profissional]';
+      const profDoc = document.getElementById('ir-prof-doc').value.trim() || '[CPF/CNPJ]';
+      const profReg = document.getElementById('ir-prof-reg').value.trim() || '[Registro Profissional]';
+      const profCidade = document.getElementById('ir-prof-cidade').value.trim() || 'Brasil';
+      const anoRef = Number(selAno.value);
+      const paciente = selPaciente.value;
+      const cpfPac = inputCpfPac.value.trim();
+      const respNome = document.getElementById('ir-resp-nome').value.trim();
+      const respCpf = document.getElementById('ir-resp-cpf').value.trim();
+
+      const filtradas = consultasExemplo.filter((c) => {
+        const anoC = Number(String(c.data || '').slice(0, 4));
+        return c.paciente === paciente && anoC === anoRef;
+      });
+
+      const totalAno = filtradas.reduce((acc, item) => acc + Number(item.valor || 0), 0);
+      const qtdSessoes = filtradas.length;
+      const totalFmt = formatarBRL(totalAno);
+      const extenso = valorPorExtenso(totalAno);
+
+      document.getElementById('out-prof-nome').textContent = profNome.toUpperCase();
+      document.getElementById('out-prof-info').textContent = `${profReg} • CPF/CNPJ: ${profDoc}`;
+      document.getElementById('out-titulo').textContent = `DECLARAÇÃO DE PAGAMENTOS — ANO-CALENDÁRIO ${anoRef}`;
+
+      let pagadorHtml = '';
+      let pagadorTxt = '';
+      if (respNome) {
+        const docRespHtml = respCpf ? `, inscrito(a) no CPF nº <strong>${respCpf}</strong>` : '';
+        const docPacHtml = cpfPac ? ` (CPF nº ${cpfPac})` : '';
+        pagadorHtml = `que <strong>${respNome}</strong>${docRespHtml}, na qualidade de responsável financeiro, efetuou o pagamento referente aos atendimentos prestados a <strong>${paciente}</strong>${docPacHtml}`;
+        pagadorTxt = `${respNome}${respCpf ? ` (CPF ${respCpf})` : ''}, na qualidade de responsável financeiro pelos atendimentos de ${paciente}`;
+      } else {
+        const docPacHtml = cpfPac ? `, inscrito(a) no CPF nº <strong>${cpfPac}</strong>,` : '';
+        pagadorHtml = `que <strong>${paciente}</strong>${docPacHtml} efetuou o pagamento referente aos atendimentos prestados`;
+        pagadorTxt = `${paciente}${cpfPac ? ` (CPF ${cpfPac})` : ''}`;
+      }
+
+      document.getElementById('out-texto').innerHTML =
+        `Declaro, para os devidos fins de comprovação junto à Receita Federal do Brasil (Declaração de Ajuste Anual do Imposto sobre a Renda da Pessoa Física — IRPF), ${pagadorHtml}, durante o ano-calendário de <strong>${anoRef}</strong>, totalizando <strong>${qtdSessoes} atendimento(s)</strong>.`;
+
+      document.getElementById('out-total-box').innerHTML =
+        `<strong>Valor total pago em ${anoRef}:</strong> ${totalFmt} (${extenso}).`;
+
+      const tbody = document.getElementById('out-tabela-meses');
+      tbody.innerHTML = '';
+      const resumoLinhasTxt = [];
+
+      for (let m = 1; m <= 12; m++) {
+        const doMes = filtradas.filter((c) => Number(String(c.data || '').slice(5, 7)) === m);
+        if (!doMes.length) continue;
+        const somaMes = doMes.reduce((acc, item) => acc + Number(item.valor || 0), 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${MESES_NOMES[m]}</td><td class="center">${doMes.length}</td><td class="num">${formatarBRL(somaMes)}</td>`;
+        tbody.appendChild(tr);
+        resumoLinhasTxt.push(`- ${MESES_NOMES[m]}: ${doMes.length} atendimento(s) — ${formatarBRL(somaMes)}`);
+      }
+
+      const trTotal = document.createElement('tr');
+      trTotal.innerHTML = `<td><strong>Total Geral</strong></td><td class="center"><strong>${qtdSessoes}</strong></td><td class="num"><strong>${totalFmt}</strong></td>`;
+      tbody.appendChild(trTotal);
+
+      document.getElementById('out-assinatura').innerHTML =
+        `${profCidade} • Assinado por: <strong>${profNome}</strong> (${profReg} • CPF/CNPJ: ${profDoc})`;
+
+      ultimoTextoGerado = [
+        `DECLARAÇÃO DE PAGAMENTOS — ANO-CALENDÁRIO ${anoRef}`,
+        '======================================================',
+        `Profissional: ${profNome}`,
+        `Registro: ${profReg} | CPF/CNPJ: ${profDoc}`,
+        '',
+        `Declaro, para fins de Declaração de Imposto de Renda (IRPF), que ${pagadorTxt} efetuou o pagamento do valor total de ${totalFmt} (${extenso}), referente a ${qtdSessoes} atendimento(s) realizado(s) no ano-calendário de ${anoRef}.`,
+        '',
+        'RESUMO MENSAL:',
+        ...(resumoLinhasTxt.length ? resumoLinhasTxt : ['- Nenhum atendimento registrado no ano selecionado.']),
+        '',
+        `${profCidade}`,
+        `${profNome} — ${profReg} | CPF/CNPJ: ${profDoc}`
+      ].join('\n');
+    }
+
+    selPaciente.addEventListener('change', () => {
+      if (pacientesBase[selPaciente.value]) {
+        inputCpfPac.value = pacientesBase[selPaciente.value].cpf;
+      }
+      atualizarDeclaracaoIR();
+    });
+
+    selAno.addEventListener('change', () => {
+      const inputData = document.getElementById('add-data');
+      const sufixo = inputData.value ? inputData.value.slice(4) : '-05-15';
+      inputData.value = `${selAno.value}${sufixo}`;
+      atualizarDeclaracaoIR();
+    });
+
+    ['ir-prof-nome', 'ir-prof-doc', 'ir-prof-reg', 'ir-prof-cidade', 'ir-cpf-pac', 'ir-resp-nome', 'ir-resp-cpf']
+      .forEach((id) => document.getElementById(id).addEventListener('input', atualizarDeclaracaoIR));
+
+    document.getElementById('btn-add-consulta').addEventListener('click', () => {
+      const dataVal = document.getElementById('add-data').value || `${selAno.value}-05-15`;
+      const valorVal = parseFloat(document.getElementById('add-valor').value || '0');
+      consultasExemplo.push({
+        paciente: selPaciente.value,
+        data: dataVal,
+        valor: Number.isNaN(valorVal) ? 0 : valorVal
+      });
+      atualizarDeclaracaoIR();
+    });
+
+    document.getElementById('btn-imprimir-ir').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btn-baixar-txt-ir').addEventListener('click', () => {
+      const blob = new Blob([ultimoTextoGerado], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const slug = (selPaciente.value || 'paciente').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      a.href = url;
+      a.download = `declaracao_ir_${selAno.value}_${slug}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    popularPacientes(false);
+    atualizarDeclaracaoIR();
   </script>
 </body>
 </html>
