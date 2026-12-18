@@ -584,7 +584,7 @@
         <div class="badge">☁️ Hospedado no Google Cloud • Dados armazenados por profissional</div>
         <h1>Organize consultas, valores e pacientes sem depender de <em>planilhas soltas</em></h1>
         <p>
-          O <strong>CliniFluxo</strong> centraliza o registro diário de atendimentos clínicos, calcula totais mensais e anuais automaticamente, mantém o histórico individual de cada paciente, gera declarações anuais para Imposto de Renda e fornece backups. A aplicação é voltada a profissionais da saúde e da área clínica (como médicos, psiquiatras, psicólogos e demais especialistas), com a segurança do armazenamento em nuvem. Acesso fácil no seu celular/tablet ou notebook/PC, a qualquer hora e em qualquer dispositivo, por meio da sua conta.
+          O <strong>CliniFluxo</strong> centraliza o registro diário de atendimentos clínicos, calcula totais mensais e anuais automaticamente, mantém o histórico individual de cada paciente, gera declarações anuais para Imposto de Renda, registra auditoria de alterações e fornece backups. A aplicação é voltada a profissionais da saúde e da área clínica (como médicos, psiquiatras, psicólogos e demais especialistas), com a segurança do armazenamento em nuvem. Acesso fácil no seu celular/tablet ou notebook/PC, a qualquer hora e em qualquer dispositivo, por meio da sua conta.
         </p>
         <div class="hero-actions">
           <a href="https://clinifluxo.cloud.run" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Logar no CliniFluxo</a>
@@ -661,6 +661,12 @@
           </article>
 
           <article class="card">
+            <div class="icon-box">🛡️</div>
+            <h3>Auditoria de negócio e logs</h3>
+            <p>Registra criações, alterações (com comparativo <em>Antes → Depois</em>, destacando mudanças em valores e dados cadastrais), sincronizações e exclusões de atendimentos, associando data/hora, e-mail da conta, navegador e IP de origem. Permite consultar o histórico da conta ou buscar ao vivo no Google Cloud Logging e exportar em CSV ou JSON.</p>
+          </article>
+
+          <article class="card">
             <div class="icon-box">🔐</div>
             <h3>Acesso restrito e conta individual</h3>
             <p>Controle de acesso por e-mail autorizado, cadastro de conta, alteração e recuperação de senha. Obs.: evite acessos simultâneos para a mesma conta a fim de que não ocorra a sobrescrita de dados registrados.</p>
@@ -688,6 +694,7 @@
           <button class="tab-btn" data-tab="tab-2" role="tab">2. Visão Mensal</button>
           <button class="tab-btn" data-tab="tab-3" role="tab">3. Por Paciente</button>
           <button class="tab-btn" data-tab="tab-4" role="tab">4. Declaração IR</button>
+          <button class="tab-btn" data-tab="tab-5" role="tab">5. Auditoria</button>
         </div>
 
         <div id="tab-1" class="tab-panel active" role="tabpanel">
@@ -753,6 +760,22 @@
             <p>Quando o pagamento é feito por pai, mãe ou responsável legal, basta preencher os campos do responsável para que o texto da declaração já saia adequado para o IRPF.</p>
           </div>
         </div>
+
+        <div id="tab-5" class="tab-panel" role="tabpanel">
+          <div>
+            <h3>Rastrear alterações, exclusões e IP de origem</h3>
+            <p>O módulo de <strong>Auditoria</strong> reúne o histórico de eventos de negócio da conta para conferência financeira e segurança operacional.</p>
+            <ul class="step-list">
+              <li>Filtre eventos por período, tipo (alteração, exclusão, sincronização ou criação), paciente e IP.</li>
+              <li>Alterne entre o histórico salvo da conta (GCS/local) e a consulta ao vivo no Google Cloud Logging.</li>
+              <li>Inspecione o resumo <em>Antes → Depois</em> e exporte os registros filtrados em CSV ou JSON.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <strong>Rastreabilidade na nuvem</strong>
+            <p>Os eventos são emitidos em JSON estruturado (com severidade elevada quando há mudança de valor ou exclusão) e isolados pelo e-mail da conta conectada.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -796,6 +819,11 @@
           <details>
             <summary>Como funciona a restauração de um backup JSON?</summary>
             <p>Na opção de restaurar backup JSON, você envia um arquivo <strong>.json</strong> exportado anteriormente e escolhe entre <strong>mesclar</strong> com os registros atuais (evitando duplicidades) ou <strong>substituir</strong> os registros atuais.</p>
+          </details>
+
+          <details>
+            <summary>O que o módulo de Auditoria registra e quem pode ver?</summary>
+            <p>Ele registra criações, alterações (com valores e dados <em>Antes → Depois</em>), sincronizações cadastrais e exclusões de atendimentos, junto com data/hora, navegador e IP de origem. A consulta na aba <strong>Auditoria</strong> é isolada pelo e-mail da conta conectada e pode ser exportada em CSV ou JSON.</p>
           </details>
 
           <details>
