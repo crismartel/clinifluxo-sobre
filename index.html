@@ -509,7 +509,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
+      width: fit-content;       /* faz a caixa abraçar o conteúdo */
+      max-width: 100%;          /* impede de vazar da tela */
+      margin: 0 auto;           /* centraliza a caixa no PC */
     }
 
     .cta-box h2 {
@@ -519,13 +522,13 @@
 
     .cta-box p {
       opacity: 0.9;
-      max-width: 52ch;
+      max-width: 68ch;
     }
 
     .cta-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .cta-box .btn-secondary {
