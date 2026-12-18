@@ -506,13 +506,12 @@
       border-radius: 20px;
       padding: 28px 32px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;   /* coloca o texto em cima e os botões embaixo */
+      align-items: center;      /* alinha os botões no centro */
       justify-content: space-between;
       gap: 20px;
-      width: fit-content;       /* faz a caixa abraçar o conteúdo */
-      max-width: 100%;          /* impede de vazar da tela */
-      margin: 0 auto;           /* centraliza a caixa no PC */
+      width: fit-content;   /* faz a caixa abraçar o conteúdo */
+      width: 100%;          /* impede de vazar da tela */
     }
 
     .cta-box h2 {
